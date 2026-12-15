@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA VI 3D - Avtosalon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-body">
+    <div class="shop-container">
+        <div class="shop-header">
+            <a href="index.html" class="btn-small">⬅ Menyu</a>
+            <div class="money-display">Balans: $<span id="shopMoney">5000</span></div>
+            <a href="Grand Theft Auto 6.html" class="btn-small">3D O'yin ▶</a>
+        </div>
+
+        <button onclick="claimBonus()" class="btn btn-promo" style="width:100%; margin-bottom:15px;">
+            🎁 AKSIYA: +$15,000 BEPUL BONUS OLISH
+        </button>
+
+        <div class="cars-grid">
+            <div class="car-card">
+                <div class="car-preview" style="background: #ff007f;"></div>
+                <h3>Banshee Neon</h3>
+                <p>3D Sportkar | 260 km/h</p>
+                <button onclick="buyCar('#ff007f', 1.4, 0)" class="btn-buy">TANLASH (Bepul)</button>
+            </div>
+            <div class="car-card">
+                <div class="car-preview" style="background: #00f3ff;"></div>
+                <h3>Cheetah Cyber</h3>
+                <p>3D Giperkar | 320 km/h</p>
+                <button onclick="buyCar('#00f3ff', 1.8, 7000)" class="btn-buy">SOTIB OLISH ($7,000)</button>
+            </div>
+            <div class="car-card">
+                <div class="car-preview" style="background: #ffd700;"></div>
+                <h3>Infernus Gold</h3>
+                <p>3D Bolide | 380 km/h</p>
+                <button onclick="buyCar('#ffd700', 2.2, 14000)" class="btn-buy">SOTIB OLISH ($14,000)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let money = parseInt(localStorage.getItem('gta6_money')) || 5000;
+        document.getElementById('shopMoney').innerText = money;
+
+        function claimBonus() {
+            if (!localStorage.getItem('gta6_3d_bonus')) {
+                money += 15000;
+                localStorage.setItem('gta6_money', money);
+                localStorage.setItem('gta6_3d_bonus', 'true');
+                document.getElementById('shopMoney').innerText = money;
+                alert("+$15,000 hisobingizga qo'shildi!");
+            } else {
+                alert("Siz aksiyadan foydalanib bo'lgansiz!");
+            }
+        }
+
+        function buyCar(color, speed, price) {
+            if (money >= price) {
+                money -= price;
+                localStorage.setItem('gta6_money', money);
+                localStorage.setItem('gta6_3d_color', color);
+                localStorage.setItem('gta6_3d_speed', speed);
+                document.getElementById('shopMoney').innerText = money;
+                alert("Yangi 3D mashina tanlandi! O'yinga kiring.");
+            } else {
+                alert("Mablag' yetarli emas!");
+            }
+        }
+    </script>
+</body>
+</html>
